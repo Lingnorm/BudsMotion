@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Buds Motion</title><link rel="stylesheet" href="motion.css"></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 14v6m6-12v18m7-22v26m7-21v16m6-11v6" stroke-width="3.8" stroke-linecap="round" stroke="currentColor"/></svg>Buds Motion</div>
+ <div id="tabs"><button id="liveTab"><i data-i="radio"></i>实时测量</button><button id="replayTab" class="on"><i data-i="history"></i>动作回放</button></div>
+ <div class="device"><span id="status"><b></b><span id="statusText">未连接</span></span><button id="connect" class="accent"><i data-i="bt"></i><span>连接耳机</span></button></div>
+</header>
+<main>
+ <div id="top">
+  <section id="pose">
+   <div class="title"><h2>头部姿态</h2><span class="tag" id="source">回放</span><span id="rate"></span><button class="sub push" id="recenter" title="以此刻的朝向作为零点"><i data-i="target"></i>回正校准</button></div>
+   <div id="stage">
+    <canvas id="ring" aria-hidden="true"></canvas><canvas id="head" aria-label="头部姿态镜像示意图"></canvas>
+    <div id="mirror">镜像视图</div>
+    <div class="float" id="cue"></div>
+   </div>
+   <div id="angles">
+    <div><span><b class="dot"></b>点头 <em id="dirP"></em></span><strong id="pitchVal">0.0°</strong></div>
+    <div><span><b class="dot"></b>转头 <em id="dirY"></em></span><strong id="yawVal">0.0°</strong></div>
+    <div><span><b class="dot"></b>侧倾 <em id="dirR"></em></span><strong id="rollVal">0.0°</strong></div>
+   </div>
+  </section>
+  <section id="adjust">
+   <div class="title"><h2>触发角度</h2><span class="tag">模拟</span><button class="sub push" id="inspectLift" title="只读耳机记录，保留本段测量"><i data-i="heart"></i>仰头记录</button><button class="sub" id="reset"><i data-i="reset"></i>恢复默认</button></div>
+   <div class="tune" id="tuneP">
+    <div class="line"><div class="square"><i data-i="vertical"></i></div><div><h3>点头</h3><p>暂停 / 继续</p></div><div class="stepper push"><button data-step="-0.5" aria-label="减小点头角度">−</button><output id="nodOut">10.5°</output><button data-step="0.5" aria-label="增大点头角度">+</button></div></div>
+    <div class="range"><input type="range" id="nodRange" aria-label="点头触发角度" min="6" max="38" step=".5" value="10.5"><span class="mark"></span></div>
+    <div class="subline"><span id="peakP">点头峰值 —</span><span class="count push" id="countP">预计 0 次</span></div>
+   </div>
+   <div class="tune" id="tuneY">
+    <div class="line"><div class="square"><i data-i="horizontal"></i></div><div><h3>左右转头</h3><p>上一曲 / 下一曲</p></div><div class="stepper push"><button data-step="-0.5" aria-label="减小转头角度">−</button><output id="turnOut">23.0°</output><button data-step="0.5" aria-label="增大转头角度">+</button></div></div>
+    <div class="range"><input type="range" id="turnRange" min="10" max="60" step=".5" aria-label="转头触发角度" value="23"><span class="mark"></span></div>
+    <div class="subline"><span id="peakY">左转 —　右转 —</span><span class="count push" id="countY">预计 0 次</span></div>
+   </div>
+   <div class="tune" id="tuneU">
+    <div class="line"><div class="square"><i data-i="heart"></i></div><div><h3>仰头</h3><p>回正后点赞</p></div><div class="stepper push"><button data-step="-1" aria-label="减小仰头角度">−</button><output id="upOut">15.0°</output><button data-step="1" aria-label="增大仰头角度">+</button></div></div>
+    <div class="range"><input type="range" id="upRange" min="10" max="20" step="1" aria-label="仰头点赞角度，10 至 20 度" value="15"><span class="mark"></span></div>
+    <div class="subline"><span id="peakU">仰头峰值 —</span><span class="count push" id="countU">预计 0 次</span></div>
+   </div>
+   <div class="tools"><button class="quiet" id="suggest" title="参考回正的动作幅度，保留约两成余量"><i data-i="magic"></i>按幅度试调</button><button class="quiet" id="copy"><i data-i="copy"></i>复制结果</button><button class="accent" id="sync"><i data-i="bt"></i>写入耳机</button></div>
+  </section>
+ </div>
+ <section id="timeline">
+   <div class="title"><h2>动作曲线</h2><div id="legend"><span><b></b>点头</span><span><b></b>转头</span><span><b></b>仰头</span><span><b></b>触发线</span></div><button id="clear" class="sub push"><i data-i="clear"></i>清空</button>
+   <div class="select push"><select id="clips" aria-label="选择回放片段"><option value="demo">手势示范</option><option value="walk">踏步与转弯</option><option value="mix">点头和转头</option><option value="small">右耳小幅点头</option><option value="yaw">左右转头</option><option value="hold">点头和持续低头</option><option value="tilt">侧倾对照</option></select><i data-i="down"></i></div></div>
+   <div id="plot"><canvas id="chart" role="img" aria-label="角度随时间变化的曲线。转头向左为正，向右为负。点头向下为正。"></canvas><input id="seek" type="range" min="0" max="1000" step="1" aria-label="移动回放时间"></div>
+   <div id="transport"><button class="play" id="play" aria-label="播放回放"><i data-i="play"></i></button><span id="time">0:00.0</span><button class="sub" id="speed" title="切换回放速度">1×</button>
+   <div id="peaks" class="push"></div></div>
+ </section>
+ <footer><div><i data-i="info"></i><span id="hint"></span></div><button id="help">使用说明 <i data-i="next"></i></button></footer>
+</main>
+<dialog id="guide">
+ <button class="close sub" aria-label="关闭使用说明">×</button>
+ <h2>找出自然的动作幅度</h2>
+ <p>先暂停音乐，在 Mac 蓝牙设置里连接 Galaxy Buds Pro。戴好两只耳机，点「连接耳机」，自然看向正前方一秒，再点「回正校准」。</p>
+ <p>轻点头、向左转、向右转、仰头，各做几次并回正。下方用正值表示低头或左转，负值表示抬头或右转。点击峰值可暂停回看。自动试调取各类动作中较小的幅度，预留一些余量。先清空不想用的动作更准确。</p>
+ <p>点头过线后需要在 80 至 750 毫秒内回到约 5°，转头需回到约 7°。预计次数按动作单独计算，未模拟来电和播放器状态。暂停后只有点头能恢复播放。</p>
+ <p>实时曲线仅在内存保留最近 60 秒。停止测量后可回放这一段。内置片段均由程序合成，耳机主控换边时会重新校准。读数为耳机姿态估计，侧倾仅供参考。</p>
+ <p>拖动滑块只在 Mac 试调。「写入耳机」会停止测量并保留本段回放。LIFT7421、TONE7422、WALK7423 和 STEP7424 可分别写入点头、转头和仰头。仰头从 10° 到 20°，每档 1°，回正到 5° 内触发。只想改一项时，核对「准备写入」一行，其余两项应与「耳机当前」相同。TUNE7412 不支持仰头，LIFT7418 至 LIFT7420 固定为 15°。Mac 预览不会发送喜欢。播放时耳机自身的手势仍会生效。</p>
+ <p>LIFT7419 至 LIFT7421、TONE7422、WALK7423 和 STEP7424 可以直接点「仰头记录」。如果要查刚才的动作，请暂停后直接切回 Mac，避免入盒关机。读取无需确认写入。LIFT7420、LIFT7421、TONE7422、WALK7423 和 STEP7424 会核对两路播放状态和进度。未核对通过时不会发送喜欢。</p>
+ <p>STEP7424 会平滑步伐带来的起伏。转脸越过所选角度后，回到正前方约 7° 内才切歌。普通转脸需用时至少 0.08 秒、少于 0.8 秒。转到约 60° 至 80° 时，需在 0.5 秒内回正。超过约 80° 或超时会取消这次动作。WALK7423 在超过约 60° 时就会取消。</p>
+ <p>这两个版本都能跟随步行转向。转弯后朝新方向自然走稳，等「重新校准」结束再做手势。测量时显示的是动作预览。</p>
+ <p>TONE7422、WALK7423 和 STEP7424 使用原厂轻触短音。点头和左右切歌发出按键后响一次。仰头要等手机确认收到点赞请求才响。没有回执、回执太晚或已摘耳时不响。是否收藏成功请看播放器红心。</p>
+ <button class="accent" id="settings"><i data-i="bt"></i>打开蓝牙设置</button>
+</dialog>
+<dialog id="syncPanel" aria-labelledby="syncTitle">
+ <button class="close sub" aria-label="关闭耳机设置">×</button>
+ <h2 id="syncTitle">耳机角度</h2>
+ <div id="readState" role="status"></div>
+ <div id="readout" hidden>
+  <div class="counters"><div>达到角度<strong id="crossed">—</strong></div><div>回正识别<strong id="qualified">—</strong></div><div>请求喜欢<strong id="submitted">—</strong></div><div>手机回执<strong id="answered">—</strong></div></div>
+  <p id="readHint" role="status"></p>
+  <div class="facts">
+    <div><span>仰头峰值</span><strong id="lastPeak">—</strong></div>
+    <div><span>播放进度</span><strong id="progressInfo">—</strong></div>
+    <div><span>双路核对</span><strong id="comparison">—</strong></div>
+    <div><span>最近任务</span><strong id="lastTask">—</strong></div>
+  </div>
+  <p id="readOnlyNote"></p>
+ </div>
+ <details id="liftDetails" hidden>
+  <summary>仰头记录 <span id="liftCounts"></span></summary>
+  <div id="liftHint"></div>
+  <div id="liftNote"></div>
+ </details>
+ <div class="grid">
+   <span></span><span>点头</span><span>左右转头</span><span class="upSetting">仰头点赞</span>
+   <span>耳机当前</span><strong id="currentP">—</strong><strong id="currentY">—</strong><strong id="currentU" class="upSetting">—</strong>
+   <span>Mac 试调</span><span id="draftP"></span><span id="draftY"></span><span id="draftU" class="upSetting"></span>
+   <span>准备写入</span><select id="targetP" aria-label="将写入的点头角度"></select><select id="targetY" aria-label="将写入的转头角度"></select><select id="targetU" class="upSetting" aria-label="将写入的仰头点赞角度"></select>
+ </div>
+ <div id="relation"></div>
+ <p>每项可选 11 档。点头与转头借用「自定义环境音」的三个滑块。开启自定义环境音会让手势回到默认角度。公开版在首次确认可调档位后自动保存一份本机备份。</p>
+ <p id="backupInfo"></p>
+ <div class="tools"><button id="refreshDevice" class="sub"><i data-i="reset"></i>重新读取</button><button id="onlyDone" class="accent push" hidden>完成</button><button id="restoreDevice" class="sub">恢复备份</button><button class="accent push" id="commit" disabled>确认写入</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/three.js"></script><script src="head.js"></script><script src="clips.js"></script><script src="detector.js"></script><script src="motion.js"></script><script src="plots.js"></script><script src="options.js"></script><script src="app.js"></script>
+</body></html>

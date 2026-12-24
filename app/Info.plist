@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleExecutable</key><string>BudsMotion</string>
+<key>CFBundleName</key><string>Buds Motion</string>
+<key>CFBundleDisplayName</key><string>Buds Motion</string>
+<key>CFBundleIconFile</key><string>BudsMotion.icns</string>
+<key>CFBundleIdentifier</key><string>io.github.lingnorm.BudsMotion</string>
+<key>CFBundleVersion</key><string>10</string>
+<key>CFBundleShortVersionString</key><string>1.8</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSBluetoothAlwaysUsageDescription</key><string>读取已连接的 Galaxy Buds Pro 姿态，显示手势角度与仰头状态，并在确认后同步点头、转头和仰头档位。</string>
+<key>NSBluetoothPeripheralUsageDescription</key><string>读取已连接的耳机姿态。</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>

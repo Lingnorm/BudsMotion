@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+app/ui/vendor/** linguist-vendored
+app/ui/options.js linguist-generated
+firmware/avf1/angles.inc linguist-generated
+firmware/core/presets.h linguist-generated
