@@ -1,6 +1,6 @@
 # STEP7424
 
-[项目首页](../README.md) · [English overview](../README.en.md) · [离线测试](../docs/tests.md)
+[项目首页](../README.md) · [刷机图文教程](../docs/flashing.md) · [English flashing guide](../docs/flashing.en.md) · [English overview](../README.en.md) · [离线测试](../docs/tests.md)
 
 识别器逐帧读取四元数，返回一个动作编号。播放状态、佩戴检测、蓝牙命令和提示音由另外的模块处理。因此可以在电脑上单独回放一串动作，观察越过阈值、回正和取消的结果。
 

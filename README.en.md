@@ -4,11 +4,11 @@ Explore head gestures for the original **Galaxy Buds Pro (SM-R190)**. Buds Motio
 
 [简体中文](README.md) · [Source ZIP](https://github.com/Lingnorm/BudsMotion/archive/refs/heads/main.zip) · [Firmware notes](firmware/README.md) · [Tests](docs/tests.md) · [GPL-3.0-only](LICENSE)
 
+**[Illustrated flashing guide](docs/flashing.en.md)** · [Stock AVF1 (third-party archive)](https://raw.githubusercontent.com/timschneeb/galaxy-buds-firmware-archive/315e19c5ce2f788815dfdfe44cd18e4bd11f2e93/R190/FOTA_R190XXU0AVF1.bin) · [Download the STEP7424 offline builder](https://github.com/Lingnorm/BudsMotion/releases/download/step7424-r1/BudsMotion-STEP7424.html) · [Patch and checksums](https://github.com/Lingnorm/BudsMotion/releases/tag/step7424-r1)
+
+**Original SM-R190 only.** Use stock `FOTA_R190XXU0AVF1.bin` as the builder input. For gestures, select your verified `SM-R190-AVF1-STEP7424-BM74XXXX-experimental.bin`. Generate one file per pair and use it for both sides. Public outputs have only been tested offline. Flashing can permanently disable the earbuds. [Backup link and stock checksum](docs/flashing.en.md#downloads) · [Builder instructions](patcher/README.md#english)
+
 ![The synthetic replay at a 35 degree left turn. The graph shows the peaks for two turns, two nods and one upward gesture.](docs/preview.png)
-
-**[Download the STEP7424 offline builder](https://github.com/Lingnorm/BudsMotion/releases/download/step7424-r1/BudsMotion-STEP7424.html)** · [Patch and checksums](https://github.com/Lingnorm/BudsMotion/releases/tag/step7424-r1) · [Instructions](patcher/README.md#english)
-
-For the original **SM-R190 only**. Open the downloaded HTML and select your own authorized copy of `FOTA_R190XXU0AVF1.bin`. Create one image per pair and use that same file for both earbuds. [Read the compatibility limits and risks first](patcher/README.md#english).
 
 ## Try it without earbuds
 

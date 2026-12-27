@@ -4,11 +4,11 @@
 
 [English](README.en.md) · [下载源码 ZIP](https://github.com/Lingnorm/BudsMotion/archive/refs/heads/main.zip) · [识别原理](firmware/README.md) · [复现测试](docs/tests.md) · [GPL-3.0-only](LICENSE)
 
+**[刷机图文教程](docs/flashing.md)** · [下载原厂 AVF1（第三方存档）](https://raw.githubusercontent.com/timschneeb/galaxy-buds-firmware-archive/315e19c5ce2f788815dfdfe44cd18e4bd11f2e93/R190/FOTA_R190XXU0AVF1.bin) · [下载 STEP7424 离线生成器](https://github.com/Lingnorm/BudsMotion/releases/download/step7424-r1/BudsMotion-STEP7424.html) · [补丁与校验值](https://github.com/Lingnorm/BudsMotion/releases/tag/step7424-r1)
+
+**仅限初代 SM-R190。** 原厂 `FOTA_R190XXU0AVF1.bin` 用作生成器输入。安装手势请选复验通过的 `SM-R190-AVF1-STEP7424-BM74XXXX-experimental.bin`，每副耳机生成一份，左右耳共用。公开成品仅经离线验证，刷写可能导致永久失联。[备用下载与原厂校验值](docs/flashing.md#下载文件) · [生成器用法](patcher/README.md)
+
 ![Buds Motion 回放合成的左转动作，三维头像和曲线显示 35° 的峰值，右侧可调整手势角度](docs/preview.png)
-
-**[下载 STEP7424 离线生成器](https://github.com/Lingnorm/BudsMotion/releases/download/step7424-r1/BudsMotion-STEP7424.html)** · [补丁与校验值](https://github.com/Lingnorm/BudsMotion/releases/tag/step7424-r1) · [使用说明](patcher/README.md)
-
-面向 **SM-R190 初代**。双击下载的 HTML，选择你有权使用的原厂 `FOTA_R190XXU0AVF1.bin`，就能在本机生成一份实验固件。每副耳机单独生成，双耳共用一份。请先查看[适用范围和风险](patcher/README.md)。
 
 ## 先试一分钟
 
