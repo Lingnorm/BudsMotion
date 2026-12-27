@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_HASH__'; style-src 'sha256-__STYLE_HASH__'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Buds Motion · STEP7424</title>
+  <style>__STYLE__</style>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6M8 15h8m-4-4v8"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+  <symbol id="safe" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M10.3 4.4a2 2 0 0 1 3.4 0l8.1 14a1.8 1.8 0 0 1-1.6 2.6H3.8a1.8 1.8 0 0 1-1.6-2.6zM12 10v4m0 3h.01"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 13v6m6-11v16m6-21v26m6-22v18m6-15v12m6-9v6"/></svg>Buds Motion</div>
+  <div class="tools"><span class="offline"><svg><use href="#safe"/></svg><span data-t="local"></span></span><button id="lang" type="button">English</button></div>
+</div></header>
+<main class="wrap">
+  <noscript>请在电脑浏览器中打开完整的 HTML 并启用 JavaScript。 Open the downloaded HTML file in a desktop browser with JavaScript enabled.</noscript>
+  <section class="intro">
+    <div>
+      <div class="model">Galaxy Buds Pro <i></i> SM-R190</div>
+      <h1><span data-t="title"></span> <span class="tag">STEP7424</span></h1>
+      <p data-t="lead"></p>
+    </div>
+    __ILLUSTRATION__
+  </section>
+  <div class="columns">
+    <section class="card composer" aria-labelledby="workTitle">
+      <div class="row"><h2 id="workTitle" data-t="selectTitle"></h2><button id="clear" hidden data-t="reset" type="button"></button></div>
+      <input id="fileInput" type="file" accept=".bin" hidden>
+      <div id="chooser">
+        <button id="drop" type="button">
+          <span class="circle"><svg><use href="#file"/></svg></span>
+          <span class="label" data-t="choose"></span>
+          <span class="secondary" data-t="dropInfo"></span>
+        </button>
+        <p class="subtle" data-t="inspectTip"></p>
+      </div>
+      <div id="summary" hidden>
+        <div class="summaryBar"><svg><use href="#check"/></svg><strong id="badge"></strong></div>
+        <p class="filename" id="name"></p>
+        <div class="hash-head"><span id="hashTitle"></span><button type="button" id="copy"><svg><use href="#copy"/></svg><span data-t="copy"></span></button></div>
+        <code id="hash"></code>
+      </div>
+      <div id="message" role="status" aria-live="polite" hidden></div>
+      <div class="actions" id="prepare">
+        <label class="consent"><input type="checkbox" id="agree" autocomplete="off" disabled><span data-t="confirm"></span></label>
+        <button class="primary" id="build" type="button" disabled><span data-t="build"></span><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div class="actions" id="finish" hidden>
+        <p id="pairTip" class="subtle"></p>
+        <a id="save" class="primary" hidden><svg><use href="#download"/></svg><span data-t="save"></span></a>
+        <button id="again" type="button" class="verify" data-t="again"></button>
+      </div>
+    </section>
+    <aside class="card details">
+      <h2 data-t="details"></h2>
+      <dl>
+        <div><dt data-t="device"></dt><dd>SM-R190 <span data-t="revision"></span></dd></div>
+        <div><dt data-t="base"></dt><dd>R190XXU0AVF1</dd></div>
+        <div><dt data-t="bytes"></dt><dd>2,339,478 B</dd></div>
+        <div><dt data-t="side"></dt><dd id="le" data-t="auto"></dd></div>
+      </dl>
+      <div class="note">
+        <h3><svg><use href="#warn"/></svg><span data-t="warning"></span></h3>
+        <p data-t="risk"></p>
+      </div>
+    </aside>
+  </div>
+  <section class="faq">
+    <details><summary data-t="faqInput"></summary><p data-t="inputInfo"></p><code>687011b78a2667d2e7d386c5968b09273a2876a91edf71893ce138f2137d8157</code></details>
+    <details><summary data-t="faqPair"></summary><p data-t="pairInfo"></p></details>
+    <details><summary data-t="faqScope"></summary><p data-t="scopeInfo"></p></details>
+  </section>
+</main>
+<footer class="wrap"><span>Buds Motion <i></i> STEP7424 r1</span><span>GPL-3.0-only</span></footer>
+<script>__SCRIPT__</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<svg class="buds" viewBox="0 0 336 158" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow"><stop stop-color="#52dfc6" stop-opacity=".19"/><stop offset="1" stop-color="#52dfc6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cap" cx=".28" cy=".07" r=".94">
+      <stop stop-color="#dceaf3"/><stop offset=".17" stop-color="#99afbf"/><stop offset=".36" stop-color="#62798b"/>
+      <stop offset=".53" stop-color="#384b5e"/><stop offset=".68" stop-color="#1c2531"/><stop offset=".9" stop-color="#10151e"/><stop offset="1" stop-color="#27555a"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="1" x2=".7" y2=".1">
+      <stop stop-color="#60d7c1"/><stop offset=".09" stop-color="#38565b"/><stop offset=".31" stop-color="#16202a"/>
+      <stop offset=".6" stop-color="#293747"/><stop offset=".85" stop-color="#718397"/><stop offset="1" stop-color="#93a9bd"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".2" y1=".05" x2=".8" y2=".9">
+      <stop stop-color="#ebfcff"/><stop offset=".32" stop-color="#8a9fae"/><stop offset=".6" stop-color="#243845"/><stop offset=".8" stop-color="#375061"/><stop offset="1" stop-color="#6af5dc"/>
+    </linearGradient>
+    <linearGradient id="tip" x2=".15" y2="1">
+      <stop stop-color="#738595"/><stop offset=".34" stop-color="#34414f"/><stop offset=".7" stop-color="#182330"/><stop offset="1" stop-color="#415361"/>
+    </linearGradient>
+    <pattern id="mesh" width="2.1" height="2" patternUnits="userSpaceOnUse">
+      <rect width="2.1" height="2" fill="#111921"/><circle cx="1" cy="1" r=".52" fill="#687d82"/>
+    </pattern>
+    <g id="bud">
+      <g transform="translate(27 18) rotate(-31)">
+        <rect x="-30" y="-10" width="42" height="23" rx="9" fill="#273342"/>
+        <path d="M9-14C29-18 37-10 37 0s-9 19-28 16C-1 15-1-10 9-14Z" fill="url(#tip)" stroke="#576e7f" stroke-width=".6"/>
+        <ellipse cx="31" cy="0" rx="5" ry="10.5" fill="#101721" stroke="#455461" stroke-width="2"/>
+      </g>
+      <path d="M-20-30Q7-44 34-27C52-15 48 11 32 24C14 46-18 43-30 23S-40-17-20-30Z" fill="url(#body)" stroke="#445865" stroke-width=".8"/>
+      <path d="M-8-35C12-36 31-27 32-4S21 34-3 37C-22 39-41 25-41 4Q-42-28-8-35Z" fill="#0d131e" stroke="#172633" stroke-width="1"/>
+      <path d="M-10-35C12-36 30-25 30-5C31 15 15 34-5 35S-40 23-40 3Q-41-28-10-35Z" fill="url(#cap)" stroke="url(#edge)" stroke-width="1.3"/>
+      <path d="M-33-13Q-28-31-8-32C-2-32 4-31 6-28Q-21-28-33-9Z" fill="#fff" opacity=".36"/>
+      <path d="M-33 20C-26 31-12 35-2 33Q-22 32-33 20Z" fill="#64dcca"/>
+      <g transform="translate(13 7) rotate(26)"><rect x="-3.5" y="-10" width="7" height="20" rx="3.5" stroke="#647584" stroke-width=".85" fill="url(#mesh)"/></g>
+      <circle cx="-26" cy="-11" r="1.5" fill="#08101c" stroke="#c0ccd3" stroke-width=".6"/>
+      <circle cx="-22" cy="20" r="1.1" fill="#141f2c" stroke="#607684" stroke-width=".6"/>
+    </g>
+  </defs>
+  <ellipse cx="176" cy="88" rx="155" ry="67" fill="url(#glow)"/>
+  <g stroke="#66e8cc" fill="none" stroke-width=".8">
+    <ellipse cx="172" cy="79" rx="142" ry="49" transform="rotate(-12 172 79)" opacity=".25"/>
+    <ellipse cx="172" cy="79" rx="157" ry="60" transform="rotate(-12 172 79)" stroke-dasharray="1.5 6" opacity=".36"/>
+    <path d="M287 27q32 9 20 32M55 132q-32-10-18-35" stroke-linecap="round"/>
+  </g>
+  <use href="#bud" transform="translate(121 88) rotate(31) scale(1.23)"/>
+  <use href="#bud" transform="translate(228 64) rotate(-21) scale(-1.05 1.05)"/>
+  <g fill="#72f1d5"><circle cx="307" cy="59" r="2.4"/><circle cx="55" cy="132" r="2.4"/></g>
+</svg>

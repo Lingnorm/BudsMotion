@@ -6,6 +6,10 @@ Explore head gestures for the original **Galaxy Buds Pro (SM-R190)**. Buds Motio
 
 ![The synthetic replay at a 35 degree left turn. The graph shows the peaks for two turns, two nods and one upward gesture.](docs/preview.png)
 
+**[Download the STEP7424 offline builder](https://github.com/Lingnorm/BudsMotion/releases/download/step7424-r1/BudsMotion-STEP7424.html)** · [Patch and checksums](https://github.com/Lingnorm/BudsMotion/releases/tag/step7424-r1) · [Instructions](patcher/README.md#english)
+
+For the original **SM-R190 only**. Open the downloaded HTML and select your own authorized copy of `FOTA_R190XXU0AVF1.bin`. Create one image per pair and use that same file for both earbuds. [Read the compatibility limits and risks first](patcher/README.md#english).
+
 ## Try it without earbuds
 
 Download and extract the source, then open [app/ui/index.html](app/ui/index.html) in a desktop browser. The interface is in Simplified Chinese. No server, packages or account are required.
@@ -28,7 +32,7 @@ On the experimental build, playback keys produce a single tap tone when sent. A 
 
 The hardware prototype was tried on one SM-R190 pair with a locked iPhone and two music apps, NetEase Cloud Music and Qishui Music. The checks on the published code use simulated inputs. Hardware behavior on other versions remains unverified.
 
-> **Scope**　The repository contains the desktop app, portable C model, original AVF1-specific ARM modules and tests. It does not contain a Samsung image, flasher, personal calibration data, pairing material or a complete firmware build. The ARM build stops at relocatable objects. Installing the desktop app alone cannot add gestures to stock firmware.
+> **Scope**　The standalone builder uses a local stock image. The repository and release contain original tools and a sparse patch. No Samsung firmware, private settings, pairing material or flasher is included. Installing the Mac app alone cannot enable gestures on stock firmware. Newly generated images were tested offline only.
 
 ## Build the Mac app
 

@@ -2,7 +2,7 @@
 
 [中文主页](../README.md) · [English](../README.en.md) · [C replay](../firmware/README.md#c-replay)
 
-Run from the repository root. All test inputs are synthetic. The tests do not pair with a device or send a media command. Only the optional dependency installation steps need a network connection.
+Run from the repository root. The default suite uses synthetic motion inputs. Optional positive firmware tests use your own AVF1 file. The tests do not pair with a device or send a media command. Only the optional dependency installation steps need a network connection.
 
 ## 基础测试
 
@@ -89,3 +89,26 @@ python3 scripts/tables.py
 python3 scripts/tables.py --check
 ./scripts/test.sh
 ```
+
+## Patcher
+
+[离线生成器使用说明](../patcher/README.md) · [ARM 补丁源码](../firmware/avf1/link) · [浏览器测试](../tests/patcher-browser.cjs)
+
+使用 Node.js 18+。前两条命令不需要原厂输入。第三条使用自己有权使用的 AVF1 文件，验证生成、复验、独立 LE 标识、写入范围和损坏输入。相关文件只在临时目录内创建。浏览器测试需要上文所列的可选 Playwright 依赖及浏览器。
+
+```sh
+node scripts/bundle-patcher.cjs
+node tests/patcher.cjs
+node tests/patcher.cjs "/path/to/FOTA_R190XXU0AVF1.bin"
+NODE_PATH="$PWD/build/web-test/node_modules" node tests/patcher-browser.cjs "/path/to/FOTA_R190XXU0AVF1.bin"
+```
+
+如需重编补丁，使用上文 ARM 测试虚拟环境运行以下命令。补丁重编不读取原厂包。发布构建使用 Apple Clang 21.0.0 (clang-2100.4.1.1) 和 Zig 0.14.1 提供的链接器。不同编译器可能更改指令或布局。检查失败时请保留原补丁并检查工具版本。
+
+```sh
+.venv/bin/python scripts/build-patch.py --check
+```
+
+本次发布使用两组不同的测试标识，生成结果和独立编译的完整参考包逐字节相同。两次参考构建均通过离线整包检查。另用 [GalaxyBudsFirmwareExtractor](https://github.com/timschneeb/GalaxyBudsFirmwareExtractor/tree/5903e766c509b3e04bb713caafbaf528516f4c25) 读取一个命令行成品，七个分段的拼接内容完全一致。上游解析器、原厂文件、内部整包测试环境和个人记录不在仓库中。
+
+Chromium 和 WebKit 在断网的浏览器上下文中都完成了单文件打开、错误输入拦截、生成、下载和重新选择成品复验。浏览器测试还会修改一处字节，确认复验拒绝损坏文件。所有检查只针对文件和模拟行为，未向任何耳机写入新固件。

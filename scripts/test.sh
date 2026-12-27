@@ -21,6 +21,7 @@ if printf '0 0 99999 0 0 0\n' | "$temp/replay" 2>/dev/null; then
     echo 'Invalid pose input accepted' >&2
     exit 1
 fi
+node tests/patcher.cjs
 python3 tests/status.py
 python3 tests/thresholds.py
 python3 tests/preview_parity.py

@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* AVF1 local accessory. One predetermined command, no external command interface.
  * App refresh only queues work after an eligible pose. GATT runs on the BT thread.
- * Device-specific data in private builds is an advertising address, never a key. */
+ * The six-byte slot names an LE advertiser. It is not a pairing key. */
 #include <stdint.h>
 #include <stddef.h>
-// Synthetic, non-deployable address for the offline object build.
-#define PHONE_ADDRESS 0,0,0,0,0,0
+// These two placeholders are replaced together for each locally created image.
+#define LE_ID_SLOT 'B','M','L','E','I','D'
 typedef uint8_t U;
 typedef uint16_t H;
 typedef uint32_t W;
@@ -51,8 +51,8 @@ volatile Trace diag;
 _Static_assert(sizeof(Trace)==20 && sizeof(Session)==60 && offsetof(Session,phase)==18, "status bytes");
 
 _Static_assert(sizeof(Args)==24 && offsetof(Args,put.val)==7 && offsetof(Args,range.first)==20,"param");
-static const U bd[6]={PHONE_ADDRESS};
-static const U solicit[28] __attribute__((section(".localconst")))={17,0x15,0xdc,0xf8,0x55,0xad,0x02,0xc5,0xf4,0x8e,0x3a,0x43,0x36,0x0f,0x2b,0x50,0xd3,0x89,9,9,'B','M','-','S','I','M','0','1'};
+static const U bd[6]={LE_ID_SLOT};
+static const U solicit[28] __attribute__((section(".localconst")))={17,0x15,0xdc,0xf8,0x55,0xad,0x02,0xc5,0xf4,0x8e,0x3a,0x43,0x36,0x0f,0x2b,0x50,0xd3,0x89,9,9,'B','M','7','4','X','X','X','X'};
 static const U remote[16] __attribute__((section(".bt_extra_const")))={0xc2,0x51,0xca,0xf7,0x56,0x0e,0xdf,0xb8,0x8a,0x4a,0xb1,0x57,0xd8,0x81,0x3c,0x9b};
 #define EXTRA __attribute__((section(".bt_extra"),noinline))
 static EXTRA int same(const volatile U *a,const volatile U *b,I count){

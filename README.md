@@ -6,6 +6,10 @@
 
 ![Buds Motion 回放合成的左转动作，三维头像和曲线显示 35° 的峰值，右侧可调整手势角度](docs/preview.png)
 
+**[下载 STEP7424 离线生成器](https://github.com/Lingnorm/BudsMotion/releases/download/step7424-r1/BudsMotion-STEP7424.html)** · [补丁与校验值](https://github.com/Lingnorm/BudsMotion/releases/tag/step7424-r1) · [使用说明](patcher/README.md)
+
+面向 **SM-R190 初代**。双击下载的 HTML，选择你有权使用的原厂 `FOTA_R190XXU0AVF1.bin`，就能在本机生成一份实验固件。每副耳机单独生成，双耳共用一份。请先查看[适用范围和风险](patcher/README.md)。
+
 ## 先试一分钟
 
 下载并解压源码，用浏览器打开 [app/ui/index.html](app/ui/index.html) 即可离线试用。无需耳机、账号、服务器或网络连接。用 Git 获取源码后也可以在 Mac 上直接打开。
@@ -30,7 +34,7 @@ open app/ui/index.html
 | Buds Motion 1.8 · macOS | 增加蓝牙实时测量、回正校准、读数和兼容版本的角度设置 |
 | 已有兼容实验固件的耳机 | 在耳机上独立识别手势。日常控制无需运行 Mac 程序或安装 iPhone 应用 |
 
-> **源码范围**　这里提供 Mac 应用、独立可运行的 C 识别器、针对 AVF1 的自编 ARM 模块和测试。原厂耳机不会因安装 Mac 应用而获得手势控制。仓库没有三星固件、可刷镜像、刷机工具、配对信息或个人采样。ARM 模块只构建为目标文件，无法从本仓库直接生成可安装的整机固件。
+> **使用边界**　Mac 应用不会给原厂耳机添加手势。离线生成器需要你自己的原厂 AVF1 文件。仓库和发布附件不含三星固件、个人设置、配对信息或刷机程序。生成器输出只经过离线验证，未做实机刷写。
 
 ## STEP7424 如何判断手势
 
@@ -73,6 +77,7 @@ Mac 会按耳机和固件版本分别保存首次确认的有效设置。**「�
 
 | 目录 | 内容 |
 | --- | --- |
+| [patcher](patcher) | 单文件生成器源码、STEP7424 补丁和命令行工具 |
 | [app](app) | Swift 蓝牙通信、设置备份和 WebKit 窗口 |
 | [app/ui](app/ui) | 离线三维头像、回放、曲线和手势预览 |
 | [firmware/core](firmware/core) | 可在电脑上运行的定点识别器 |

@@ -13,6 +13,6 @@ Original Buds Motion code is offered under GNU GPL version 3 only, without warra
 | [GalaxyBudsClient](https://github.com/timschneeb/GalaxyBudsClient/tree/9896f5eac3bee0a45e4e29f1fceb265dce0935f7) | Galaxy Buds 协议行为参考，未随附客户端 | [上游许可](https://github.com/timschneeb/GalaxyBudsClient/blob/9896f5eac3bee0a45e4e29f1fceb265dce0935f7/LICENSE) |
 | [Apple Media Service](https://developer.apple.com/library/archive/documentation/CoreBluetooth/Reference/AppleMediaService_Reference/Specification/Specification.html) | 媒体服务接口参考 | 仅链接协议文档 |
 
-Three.js and its MIT license were checked against the `three@0.160.0` npm archive. The demo poses and screenshot come from the synthetic sequences in [clips.js](app/ui/clips.js). No vendor firmware, sound recordings, individual motion traces or device identifiers are distributed in this repository.
+Three.js and its MIT license were checked against the `three@0.160.0` npm archive. The gesture demo poses and preview come from the synthetic sequences in [clips.js](app/ui/clips.js). The offline builder and the 23 project-built sections in the STEP7424 patch use GPL-3.0-only. The patch contains no stock configuration rows or vendor images. A user-supplied firmware image remains subject to its own terms. No vendor firmware, sound recordings, individual motion traces or personal device identifiers are distributed in this repository.
 
 设备和应用商标归各自权利人所有。这里只用它们说明项目的适用对象。
